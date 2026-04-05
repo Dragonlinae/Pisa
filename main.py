@@ -13,7 +13,7 @@ import win32gui
 # Options
 slouch_time_threshold = 30  # Number of frames before triggering the alert
 slouch_sensitivity = 20  # Minimum vertical movement in pixels to consider as slouching
-debug_camera = True  # Set to True to show the camera feed with detections
+debug_camera = False  # Set to True to show the camera feed with detections
 buzzer_sound_path = "buzzer.wav"  # Path to the buzzer sound file
 buzzer_volume = 0.5  # Volume for the buzzer sound (0.0 to 1.0)
 buzzer_enabled = True  # Set to False to disable the buzzer sound

@@ -5,7 +5,7 @@ import cv2
 import time
 from random import random
 
-debug = True
+debug = False
 
 BaseOptions = mp.tasks.BaseOptions
 FaceDetector = mp.tasks.vision.FaceDetector
@@ -93,6 +93,18 @@ def overlay_rgba(background, sprite_rgba, x, y, rot=0):
         ).astype(background.dtype)
     else:
         background[y1:y2, x1:x2] = sprite_crop[:, :, :3]
+
+
+def reset_game():
+    global facebounds, notes, inbasket, score, facelosttime, basketrot, basketrotvel, basketonhead
+    facebounds = None
+    notes = []
+    inbasket = []
+    score = 0
+    facelosttime = 0
+    basketrot = 0
+    basketrotvel = 0
+    basketonhead = True
 
 
 def play_game(result: FaceDetectorResult, output_image: mp.Image, timestamp_ms: int):
@@ -259,6 +271,8 @@ def play_game(result: FaceDetectorResult, output_image: mp.Image, timestamp_ms: 
     if cv2.waitKey(5) & 0xFF == 27:
         global isRunning
         isRunning = False
+    if cv2.waitKey(5) & 0xFF == ord("r"):
+        reset_game()
 
 
 if __name__ == "__main__":
